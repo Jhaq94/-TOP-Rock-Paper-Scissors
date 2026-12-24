@@ -1,0 +1,41 @@
+let getUserInput = prompt("Enter you number here");
+let comuterScore;
+let playerScore;
+
+let getComputerChoice = () => {
+
+    let getComputerChoice = Math.floor(Math.random() * 3) + 1;
+
+    if (getComputerChoice === 1) {
+        return ["Paper", 1];
+    }
+
+    if (getComputerChoice === 2) {
+        return ["Rock",2];
+    }
+
+    if (getComputerChoice === 3) {
+        return ["Scissors",3]
+    }
+
+    return getComputerChoice;
+}
+
+let computerChoice = getComputerChoice();
+
+console.log(getComputerChoice());
+
+let playRound = () => {
+
+    if (getUserInput === getComputerChoice[1]) {
+        console.log("This was a draw");
+    }
+
+    if (getUserInput === "Rock" && getComputerChoice[1] === "Paper"){
+        console.log("You lose");
+    } 
+
+    console.log("Round did not play");
+}
+
+console.log(playRound());
