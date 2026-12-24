@@ -1,7 +1,8 @@
-let getUserInput = prompt("Enter you number here");
+
 let computerScore = 0;
 let playerScore = 0;
 
+/*- This calculates the computers choice -*/
 let getComputerChoice = () => {
 
     let getComputerChoice = Math.floor(Math.random() * 3) + 1;
@@ -17,46 +18,45 @@ let getComputerChoice = () => {
     if (getComputerChoice === 3) {
         return "Scissors";
     }
-
-    return getComputerChoice;
 }
 
-let computerChoice = getComputerChoice();
 
-console.log(getComputerChoice());
-
+/*- This calculates the score -*/
 let addScoreBy1 = (score) => {
-    return score += 1;
+    return score + 1;
 }
 
+/*- This plays the round -*/
 let playRound = () => {
 
-    if (getUserInput === getComputerChoice) {
+    let getUserInput = prompt("Enter you number here");
+    let compChoice= getComputerChoice()
+
+    if (getUserInput === compChoice) {
         console.log("This was a draw");
-    }
-
-    if (getUserInput === "Rock" && getComputerChoice === "Paper") {
+    } else if (getUserInput === "Rock" && compChoice === "Paper") {
         console.log("You lose");
-        return addScoreBy1(computerScore);
-    }
-
-    if (getUserInput === "Scissors" && getComputerChoice === "Rock") {
+        return computerScore = addScoreBy1(computerScore);
+    } else if (getUserInput === "Scissors" && compChoice === "Rock") {
         console.log("You lose");
-        return addScoreBy1(computerScore);
-    }
-
-    if (getUserInput === "Paper" && getComputerChoice === "Scissors") {
+        return computerScore = addScoreBy1(computerScore);
+    } else if (getUserInput === "Paper" && compChoice === "Scissors") {
         console.log("You lose");
-        return addScoreBy1(computerScore);
-    }
-
-    else {
+        return computerScore = addScoreBy1(computerScore);
+    } else {
         console.log("You win");
-        return addScoreBy1(playerScore);
+        return playerScore = addScoreBy1(playerScore);
     }
 
-    console.log("Round did not play");
 }
 
-console.log(playRound());
-console.log(playerScore,computerScore);
+function playGame() {
+
+    for (let i = 0; i < 5; i++) {
+        playRound();
+        console.log()
+    }
+}
+
+playGame();
+console.log(playerScore, computerScore);
